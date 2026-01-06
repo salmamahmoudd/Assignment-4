@@ -1,16 +1,12 @@
-// class Solution {
-// public:
-//     string longestCommonPrefix(vector<string>& strs) {
-//         if (strs.empty()) return "";
+function longestCommonPrefix(strs) {
+    if (!strs.length) return "";
+    return strs.reduce((prefix, word) => {
+        while (word.indexOf(prefix) !== 0) {
+            prefix = prefix.slice(0, -1); 
+        }
+        return prefix;
+    });
+}
 
-//         string prefix = strs[0];
-
-//         for (int i = 1; i < strs.size(); i++) {
-//             while (strs[i].find(prefix) != 0) {
-//                 prefix = prefix.substr(0, prefix.length() - 1);
-//                 if (prefix.empty()) return "";
-//             }
-//         }
-//         return prefix;
-//     }
-// };
+const words = ["flower", "flow"];
+console.log(longestCommonPrefix(words)); 
