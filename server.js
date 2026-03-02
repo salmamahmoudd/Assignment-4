@@ -40,11 +40,22 @@ app.patch("/user/:id", (req, res) => {
   const { name, age, email } = req.body;
 
   const users = readUsers();
-  const userIndex = users.findIndex(u => u.id === id);
-  if (userIndex === -1) return res.status(404).send({ message: "User ID not found" });
 
-  if (age && users.some(u => u.age === age && u.id !== id)) {
-    return res.status(400).send({ message: "User age updated successfully" });
+  const userIndex = users.findIndex(u => u.id === id);
+  if (userIndex === -1) {
+    return res.status(404).send({ message: "User ID not found" });
+  }
+
+  if (email) {
+    const emailExists = users.some(
+      user => user.email === email && user.id !== id
+    );
+
+    if (emailExists) {
+      return res.status(400).send({
+        message: "Email already exists"
+      });
+    }
   }
 
   if (name) users[userIndex].name = name;
@@ -52,7 +63,11 @@ app.patch("/user/:id", (req, res) => {
   if (email) users[userIndex].email = email;
 
   saveUsers(users);
-  res.send({ message: "User updated", user: users[userIndex] });
+
+  res.send({
+    message: "User updated successfully",
+    user: users[userIndex]
+  });
 });
 
 app.delete("/user/:id", (req, res) => {
